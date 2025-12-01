@@ -29,7 +29,7 @@
   }
 
   .light {
-    --background: 249 250 251;
+    --background: 255 255 255;
     --foreground: 17 24 39;
     --card: 255 255 255;
     --card-foreground: 17 24 39;
@@ -37,16 +37,16 @@
     --popover-foreground: 17 24 39;
     --primary: 249 115 22;
     --primary-foreground: 255 255 255;
-    --secondary: 243 244 246;
+    --secondary: 249 250 251;
     --secondary-foreground: 17 24 39;
-    --muted: 243 244 246;
+    --muted: 249 250 251;
     --muted-foreground: 107 114 128;
     --accent: 16 185 129;
     --accent-foreground: 255 255 255;
     --destructive: 239 68 68;
     --destructive-foreground: 255 255 255;
     --border: 229 231 235;
-    --input: 243 244 246;
+    --input: 249 250 251;
     --ring: 249 115 22;
   }
 }
