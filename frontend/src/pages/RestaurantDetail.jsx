@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { ArrowRight, Plus, Minus, ShoppingCart } from 'lucide-react';
 import { formatPrice } from '@/lib/utils';
+import { useCart } from '@/contexts/CartContext';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -16,7 +17,7 @@ export default function RestaurantDetail({ user }) {
   const { id } = useParams();
   const navigate = useNavigate();
   const [restaurant, setRestaurant] = useState(null);
-  const [cart, setCart] = useState([]);
+  const { cart, addToCart, updateQuantity, clearCart, subtotal, deliveryFee, total, currentRestaurantId } = useCart();
   const [showCheckout, setShowCheckout] = useState(false);
   const [loading, setLoading] = useState(true);
   const [address, setAddress] = useState('');
