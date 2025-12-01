@@ -192,6 +192,34 @@ export default function DeliveryDashboard({ user, onLogout }) {
           )}
         </div>
       </div>
+
+      {/* Delivery Code Verification Dialog */}
+      <Dialog open={showCodeDialog} onOpenChange={setShowCodeDialog}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>تأكيد التسليم</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <p className="text-sm text-muted-foreground">
+              اطلب رمز التحقق من العميل لإتمام التسليم
+            </p>
+            <div>
+              <Label htmlFor="delivery-code">رمز التحقق (6 أرقام)</Label>
+              <Input
+                id="delivery-code"
+                placeholder="123456"
+                value={deliveryCode}
+                onChange={(e) => setDeliveryCode(e.target.value)}
+                maxLength={6}
+                className="text-2xl text-center tracking-widest"
+              />
+            </div>
+            <Button className="w-full" onClick={verifyAndDeliver}>
+              تأكيد التسليم
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
