@@ -74,6 +74,27 @@ export default function DeliveryDashboard({ user, onLogout }) {
     }
   };
 
+  const handleDeliverOrder = (order) => {
+    setSelectedOrder(order);
+    setShowCodeDialog(true);
+    setDeliveryCode('');
+  };
+
+  const verifyAndDeliver = async () => {
+    if (!deliveryCode || !selectedOrder) return;
+
+    try {
+      await axios.post(`${API}/orders/${selectedOrder.id}/verify-code?code=${deliveryCode}`);
+      toast.success('تم التوصيل بنجاح!');
+      setShowCodeDialog(false);
+      setDeliveryCode('');
+      setSelectedOrder(null);
+      fetchData();
+    } catch (error) {
+      toast.error(error.response?.data?.detail || 'رمز التحقق غير صحيح');
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
