@@ -117,7 +117,7 @@ export default function RestaurantDetail({ user }) {
                     <p className="text-sm text-muted-foreground mb-2">{item.description}</p>
                     <p className="text-primary font-bold">{formatPrice(item.price)}</p>
                   </div>
-                  <Button onClick={() => addToCart(item)} size="icon">
+                  <Button onClick={() => handleAddToCart(item)} size="icon">
                     <Plus className="w-4 h-4" />
                   </Button>
                 </div>
