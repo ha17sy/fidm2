@@ -99,12 +99,20 @@ export default function AdminDashboard({ user, onLogout }) {
   };
 
   const handleUpdateRestaurant = async () => {
+    if (!editingRestaurant) return;
+    
     try {
-      // Note: This would need a PUT endpoint on backend
-      toast.info('ميزة التحديث قيد التطوير');
+      const cuisineTypes = restaurantForm.cuisine_types.split(',').map(t => t.trim());
+      await axios.put(`${API}/restaurants/${editingRestaurant.id}`, {
+        ...restaurantForm,
+        cuisine_types: cuisineTypes,
+        minimum_order: parseFloat(restaurantForm.minimum_order)
+      });
+      toast.success('تم تحديث المطعم بنجاح');
       setShowRestaurantDialog(false);
       setEditingRestaurant(null);
       resetRestaurantForm();
+      fetchData();
     } catch (error) {
       toast.error('خطأ في تحديث المطعم');
     }
