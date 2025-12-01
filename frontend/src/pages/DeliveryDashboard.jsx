@@ -145,8 +145,9 @@ export default function DeliveryDashboard({ user, onLogout }) {
                       </Button>
                     )}
                     {order.status === 'on_the_way' && (
-                      <Button size="sm" onClick={() => updateStatus(order.id, 'delivered')}>
-                        تم التوصيل
+                      <Button size="sm" onClick={() => handleDeliverOrder(order)}>
+                        <CheckCircle className="w-4 h-4 ml-1" />
+                        تأكيد التسليم
                       </Button>
                     )}
                   </div>
