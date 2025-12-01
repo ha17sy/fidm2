@@ -182,6 +182,20 @@ export default function AdminDashboard({ user, onLogout }) {
     }
   };
 
+  const handleDeleteRestaurant = async (restaurantId, restaurantName) => {
+    if (!window.confirm(`هل أنت متأكد من حذف مطعم "${restaurantName}"؟`)) {
+      return;
+    }
+    
+    try {
+      await axios.delete(`${API}/restaurants/${restaurantId}`);
+      toast.success('تم حذف المطعم بنجاح');
+      fetchData();
+    } catch (error) {
+      toast.error('خطأ في حذف المطعم');
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
