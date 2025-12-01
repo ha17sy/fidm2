@@ -259,13 +259,46 @@ export default function AuthPage({ onLogin }) {
             </TabsContent>
           </Tabs>
 
-          <Button
-            variant="ghost"
-            className="w-full mt-4"
-            onClick={() => navigate('/')}
-          >
-            العودة للرئيسية
-          </Button>
+          <div className="mt-6 space-y-3">
+            <Button
+              variant="outline"
+              className="w-full"
+              onClick={handleGuestMode}
+              data-testid="guest-mode-btn"
+            >
+              المتابعة كضيف (بدون حساب)
+            </Button>
+            
+            <Button
+              variant="ghost"
+              className="w-full"
+              onClick={() => navigate('/')}
+            >
+              العودة للرئيسية
+            </Button>
+          </div>
+
+          {/* Demo Accounts Info */}
+          <div className="mt-6 p-4 bg-muted rounded-lg text-sm">
+            <p className="font-bold mb-2 text-center">📋 حسابات تجريبية للاختبار:</p>
+            <div className="space-y-2">
+              <div className="bg-background p-2 rounded">
+                <p className="font-medium">👤 حساب عميل:</p>
+                <p className="text-xs text-muted-foreground">الهاتف: +963999000111</p>
+                <p className="text-xs text-muted-foreground">كلمة المرور: demo123</p>
+              </div>
+              <div className="bg-background p-2 rounded">
+                <p className="font-medium">🚚 حساب مندوب:</p>
+                <p className="text-xs text-muted-foreground">الهاتف: +963999000222</p>
+                <p className="text-xs text-muted-foreground">كلمة المرور: demo123</p>
+              </div>
+              <div className="bg-background p-2 rounded">
+                <p className="font-medium">👨‍💼 حساب مدير:</p>
+                <p className="text-xs text-muted-foreground">الهاتف: +963999000333</p>
+                <p className="text-xs text-muted-foreground">كلمة المرور: demo123</p>
+              </div>
+            </div>
+          </div>
         </CardContent>
       </Card>
     </div>
