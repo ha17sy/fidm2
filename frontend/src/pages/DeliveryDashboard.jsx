@@ -17,6 +17,9 @@ export default function DeliveryDashboard({ user, onLogout }) {
   const [myOrders, setMyOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [deliveryPerson, setDeliveryPerson] = useState(null);
+  const [showCodeDialog, setShowCodeDialog] = useState(false);
+  const [selectedOrder, setSelectedOrder] = useState(null);
+  const [deliveryCode, setDeliveryCode] = useState('');
 
   useEffect(() => {
     fetchData();
