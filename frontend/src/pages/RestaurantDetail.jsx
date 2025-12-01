@@ -69,6 +69,7 @@ export default function RestaurantDetail({ user }) {
         notes: ''
       });
       toast.success('تم إنشاء الطلب بنجاح!');
+      clearCart();
       navigate(`/order/${res.data.id}`);
     } catch (error) {
       toast.error('خطأ في إنشاء الطلب');
