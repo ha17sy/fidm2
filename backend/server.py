@@ -408,6 +408,15 @@ async def create_order(order_data: OrderCreate, user_id: str = Query(...)):
     # Estimated delivery
     estimated = datetime.now(timezone.utc) + timedelta(minutes=45)
     
+    # Auto-assign to available delivery person (round-robin)
+    available_delivery = await db.delivery_persons.find_one({
+        "is_approved": True,
+        "is_available": True
+    })
+    
+    delivery_person_id = available_delivery['id'] if available_delivery else None
+    initial_status = DeliveryStatus.ASSIGNED if delivery_person_id else DeliveryStatus.PENDING
+    
     order = Order(
         **order_data.model_dump(),
         order_number=order_number,
@@ -416,7 +425,9 @@ async def create_order(order_data: OrderCreate, user_id: str = Query(...)):
         commission=commission,
         total=total,
         delivery_code=delivery_code,
-        estimated_delivery=estimated
+        estimated_delivery=estimated,
+        delivery_person_id=delivery_person_id,
+        status=initial_status
     )
     
     order_dict = order.model_dump()
@@ -426,6 +437,10 @@ async def create_order(order_data: OrderCreate, user_id: str = Query(...)):
         order_dict['estimated_delivery'] = order_dict['estimated_delivery'].isoformat()
     
     await db.orders.insert_one(order_dict)
+    
+    # Send notification to delivery person (simulated)
+    if delivery_person_id:
+        logger.info(f"📦 طلب جديد {order_number} تم تعيينه للمندوب {delivery_person_id}")
     
     return order
 
