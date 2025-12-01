@@ -274,6 +274,14 @@ export default function AdminDashboard({ user, onLogout }) {
                           <SelectItem value="premium">بريميوم</SelectItem>
                         </SelectContent>
                       </Select>
+                      <Button 
+                        size="sm" 
+                        variant="destructive"
+                        onClick={() => handleDeleteRestaurant(restaurant.id, restaurant.name)}
+                      >
+                        <Trash2 className="w-3 h-3 ml-1" />
+                        حذف
+                      </Button>
                     </div>
                   </div>
                 </Card>
