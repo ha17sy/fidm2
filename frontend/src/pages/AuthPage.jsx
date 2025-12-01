@@ -28,6 +28,18 @@ export default function AuthPage({ onLogin }) {
   });
   const [otpData, setOtpData] = useState({ phone: '', code: '' });
 
+  const handleGuestMode = () => {
+    const guestUser = {
+      id: 'guest',
+      name: 'ضيف',
+      phone: '',
+      role: 'customer',
+      is_verified: true
+    };
+    onLogin(guestUser);
+    navigate('/dashboard');
+  };
+
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoading(true);
