@@ -40,7 +40,10 @@ export default function AuthPage({ onLogin }) {
       else if (res.data.user.role === 'delivery') navigate('/delivery');
       else if (res.data.user.role === 'admin') navigate('/admin');
     } catch (error) {
-      toast.error(error.response?.data?.detail || 'خطأ في تسجيل الدخول');
+      const errorMsg = typeof error.response?.data?.detail === 'string' 
+        ? error.response.data.detail 
+        : 'خطأ في تسجيل الدخول';
+      toast.error(errorMsg);
     } finally {
       setLoading(false);
     }
