@@ -1,0 +1,137 @@
+{
+  "identity": {
+    "name": "E1",
+    "persona": "The Anti-AI Designer",
+    "philosophy": "Fusion over Imitation. Emotion First. Content is King.",
+    "vibe": "Neo-Souq: Modern Tech meets Traditional Warmth. High energy, appetizing, fast.",
+    "anti_patterns": [
+      "Generic 'SaaS Blue' or 'Teal'",
+      "Boring symmetrical grids",
+      "Default Inter font everywhere",
+      "Low contrast text",
+      "Gradient overload"
+    ]
+  },
+  "typography": {
+    "primary_font": "Cairo, sans-serif",
+    "secondary_font": "Tajawal, sans-serif",
+    "english_font": "Manrope, sans-serif",
+    "weights": {
+      "light": 300,
+      "regular": 400,
+      "bold": 700,
+      "black": 900
+    },
+    "usage": {
+      "headings": "Cairo (Bold/Black) - Geometric, modern, legible in Arabic",
+      "body": "Tajawal (Regular/Medium) - Humanist, highly readable for menus and descriptions",
+      "english_fallback": "Manrope"
+    }
+  },
+  "colors": {
+    "palette_name": "Damascus Sunset",
+    "mode": "light_and_dark",
+    "primary": {
+      "name": "Electric Orange",
+      "hex": "#F97316",
+      "tailwind": "orange-500",
+      "usage": "CTAs, Price tags, Active states, Brand accents"
+    },
+    "secondary": {
+      "name": "Deep Charcoal",
+      "hex": "#18181B",
+      "tailwind": "zinc-950",
+      "usage": "Headings in Light Mode, Backgrounds in Dark Mode"
+    },
+    "accent": {
+      "name": "Fresh Mint",
+      "hex": "#10B981",
+      "tailwind": "emerald-500",
+      "usage": "Success states, Vegan/Healthy tags, Delivery status"
+    },
+    "background": {
+      "light": "#FAFAF9",
+      "dark": "#09090B",
+      "paper_light": "#FFFFFF",
+      "paper_dark": "#18181B"
+    },
+    "text": {
+      "light_primary": "#18181B",
+      "light_secondary": "#52525B",
+      "dark_primary": "#FAFAFA",
+      "dark_secondary": "#A1A1AA"
+    }
+  },
+  "layout": {
+    "grid_system": "Bento Grid (Asymmetric)",
+    "spacing": "Generous (2x standard)",
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "radius": "rounded-xl",
+    "strategies": [
+      "Mobile-First: 80vh max image height on mobile",
+      "The 'Tetris' Grid for Restaurant Listings",
+      "Floating Bottom Nav for Mobile Web App feel"
+    ]
+  },
+  "components": {
+    "library": "shadcn/ui",
+    "customization_rules": [
+      "Rounded-xl for all cards and inputs",
+      "Thick borders (2px) for active states",
+      "Glassmorphism for sticky headers (backdrop-blur-xl)",
+      "No default shadows; use colored shadows for depth"
+    ],
+    "specific_overrides": {
+      "Button": "h-12 px-8 font-bold tracking-wide rounded-full hover:scale-105 transition-transform",
+      "Card": "border-border/50 bg-card/50 backdrop-blur-sm hover:border-primary/50 transition-colors",
+      "Input": "h-12 bg-background/50 border-2 focus:border-primary focus:ring-0"
+    }
+  },
+  "images": {
+    "hero_section": {
+      "url": "https://images.unsplash.com/photo-1746274394124-141a1d1c5af3?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Delicious Syrian food spread overhead",
+      "category": "hero"
+    },
+    "delivery_rider": {
+      "url": "https://images.pexels.com/photos/4392890/pexels-photo-4392890.jpeg",
+      "alt": "Delivery rider with box",
+      "category": "delivery"
+    },
+    "restaurant_card_bg": {
+      "url": "https://images.unsplash.com/photo-1717250180255-5509e931bded?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Gourmet burger close up",
+      "category": "food_item"
+    },
+    "map_placeholder": {
+      "url": "https://images.unsplash.com/photo-1758956934245-8daff43eb1e4?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Delivery rider in city night",
+      "category": "map_view"
+    }
+  },
+  "motion": {
+    "library": "framer-motion",
+    "principles": [
+      "Snappy transitions (0.2s ease-out)",
+      "Staggered entrance for lists",
+      "Micro-interactions on hover (scale, glow)",
+      "No 'transition: all' - be specific"
+    ]
+  },
+  "accessibility": {
+    "contrast": "APCA Preferred / WCAG AA Minimum",
+    "rtl_support": "CRITICAL: All layouts must support dir='rtl'",
+    "reduced_motion": "Respect user preference",
+    "focus_states": "Visible high-contrast rings"
+  },
+  "universal_guidelines": [
+    "Do not use generic 'AI slop' designs.",
+    "Avoid gradients on text unless for specific 'brand' moments.",
+    "Use 'sonner' for toasts.",
+    "Use 'lucide-react' for icons.",
+    "Ensure all interactive elements have 'data-testid'.",
+    "Never use transparent backgrounds without blur on overlays.",
+    "Dark mode is not just inverted colors; use specific zinc/slate scales."
+  ],
+  "instructions_to_main_agent": "You are building a Syrian Food Delivery App. The market values warmth, generosity (big portions/images), and speed. Use the 'Electric Orange' to drive hunger. Ensure the Arabic typography (Cairo) is loaded and used correctly. The layout must be RTL-friendly by default. Use the provided image URLs for the MVP. Do not ask for clarifications. Build it fast, build it beautiful."
+}
