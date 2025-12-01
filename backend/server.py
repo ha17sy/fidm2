@@ -570,9 +570,14 @@ async def list_delivery_persons(approved_only: bool = False):
 
 @api_router.patch("/delivery-persons/{person_id}/approve")
 async def approve_delivery_person(person_id: str, approved: bool):
+    update_data = {"is_approved": approved}
+    # If approving, also set as available
+    if approved:
+        update_data["is_available"] = True
+    
     result = await db.delivery_persons.update_one(
         {"id": person_id},
-        {"$set": {"is_approved": approved}}
+        {"$set": update_data}
     )
     
     if result.modified_count == 0:
