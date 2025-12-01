@@ -37,29 +37,19 @@ export default function RestaurantDetail({ user }) {
     }
   };
 
-  const addToCart = (item) => {
-    const existing = cart.find(i => i.menu_item_id === item.id);
-    if (existing) {
-      setCart(cart.map(i => i.menu_item_id === item.id ? { ...i, quantity: i.quantity + 1 } : i));
-    } else {
-      setCart([...cart, { menu_item_id: item.id, name: item.name, price: item.price, quantity: 1 }]);
-    }
-    toast.success('تمت الإضافة للسلة');
-  };
-
-  const updateQuantity = (itemId, delta) => {
-    setCart(cart.map(i => {
-      if (i.menu_item_id === itemId) {
-        const newQty = Math.max(0, i.quantity + delta);
-        return { ...i, quantity: newQty };
+  const handleAddToCart = (item) => {
+    // Check if switching restaurants
+    if (currentRestaurantId && currentRestaurantId !== id && cart.length > 0) {
+      if (window.confirm('لديك طلبات من مطعم آخر. هل تريد إفراغ السلة والبدء من جديد؟')) {
+        clearCart();
+        addToCart(item, id);
+        toast.success('تمت الإضافة للسلة');
       }
-      return i;
-    }).filter(i => i.quantity > 0));
+    } else {
+      addToCart(item, id);
+      toast.success('تمت الإضافة للسلة');
+    }
   };
-
-  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  const deliveryFee = 5000;
-  const total = subtotal + deliveryFee;
 
   const handleCheckout = async () => {
     if (!address) {
