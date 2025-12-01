@@ -76,8 +76,27 @@ export default function RestaurantDetail({ user }) {
     }
   };
 
-  if (loading) return <div className="flex items-center justify-center min-h-screen">جاري التحميل...</div>;
-  if (!restaurant) return <div className="flex items-center justify-center min-h-screen">المطعم غير موجود</div>;
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+          <p className="text-muted-foreground">جاري التحميل...</p>
+        </div>
+      </div>
+    );
+  }
+  
+  if (!restaurant) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <p className="text-xl font-bold mb-2">المطعم غير موجود</p>
+          <Button onClick={() => navigate('/dashboard')}>العودة للرئيسية</Button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">
