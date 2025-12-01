@@ -389,6 +389,33 @@ async def add_menu_item(restaurant_id: str, item: MenuItemCreate):
     
     return menu_item
 
+@api_router.put("/restaurants/{restaurant_id}")
+async def update_restaurant(restaurant_id: str, restaurant_data: RestaurantCreate):
+    location = MockMapsService.geocode_address(restaurant_data.address)
+    
+    update_data = restaurant_data.model_dump()
+    update_data['latitude'] = location['latitude']
+    update_data['longitude'] = location['longitude']
+    
+    result = await db.restaurants.update_one(
+        {"id": restaurant_id},
+        {"$set": update_data}
+    )
+    
+    if result.modified_count == 0:
+        raise HTTPException(status_code=404, detail="المطعم غير موجود")
+    
+    return {"message": "تم تحديث المطعم بنجاح"}
+
+@api_router.delete("/restaurants/{restaurant_id}")
+async def delete_restaurant(restaurant_id: str):
+    result = await db.restaurants.delete_one({"id": restaurant_id})
+    
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="المطعم غير موجود")
+    
+    return {"message": "تم حذف المطعم بنجاح"}
+
 # ==================== ORDER ENDPOINTS ====================
 
 @api_router.post("/orders", status_code=status.HTTP_201_CREATED)
