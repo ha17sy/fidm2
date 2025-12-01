@@ -10,7 +10,7 @@
 }
 
 .light .hero-bg {
-  background: linear-gradient(135deg, rgba(255, 251, 235, 1) 0%, rgba(254, 243, 199, 1) 100%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(254, 249, 239, 1) 100%);
 }
 
 /* Card Hover Effect */
