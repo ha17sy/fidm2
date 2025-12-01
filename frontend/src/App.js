@@ -39,8 +39,9 @@ function App() {
 
   return (
     <ThemeProvider defaultTheme="light">
-      <BrowserRouter>
-        <div className="App" dir="rtl">
+      <CartProvider>
+        <BrowserRouter>
+          <div className="App" dir="rtl">
           <Routes>
             <Route path="/" element={<LandingPage user={user} onLogout={handleLogout} />} />
             <Route path="/auth" element={<AuthPage onLogin={handleLogin} />} />
