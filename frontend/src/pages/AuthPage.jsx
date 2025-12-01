@@ -60,7 +60,10 @@ export default function AuthPage({ onLogin }) {
       setOtpData({ ...otpData, phone: registerData.phone });
       setShowOTP(true);
     } catch (error) {
-      toast.error(error.response?.data?.detail || 'خطأ في التسجيل');
+      const errorMsg = typeof error.response?.data?.detail === 'string' 
+        ? error.response.data.detail 
+        : 'خطأ في التسجيل';
+      toast.error(errorMsg);
     } finally {
       setLoading(false);
     }
