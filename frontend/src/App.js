@@ -81,6 +81,7 @@ function App() {
           <Toaster position="top-center" richColors />
         </div>
       </BrowserRouter>
+      </CartProvider>
     </ThemeProvider>
   );
 }
