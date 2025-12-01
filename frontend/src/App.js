@@ -14,6 +14,7 @@ import AuthPage from '@/pages/AuthPage';
 
 // Theme Provider
 import { ThemeProvider } from '@/components/ThemeProvider';
+import { CartProvider } from '@/contexts/CartContext';
 
 function App() {
   const [user, setUser] = useState(null);
