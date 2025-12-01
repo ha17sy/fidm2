@@ -86,7 +86,10 @@ export default function AuthPage({ onLogin }) {
       else if (registerData.role === 'delivery') navigate('/delivery');
       else if (registerData.role === 'admin') navigate('/admin');
     } catch (error) {
-      toast.error(error.response?.data?.detail || 'رمز التحقق غير صحيح');
+      const errorMsg = typeof error.response?.data?.detail === 'string' 
+        ? error.response.data.detail 
+        : 'رمز التحقق غير صحيح';
+      toast.error(errorMsg);
     } finally {
       setLoading(false);
     }
